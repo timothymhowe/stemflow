@@ -1,0 +1,66 @@
+.record-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.record-btn:hover:not(:disabled) {
+  border-color: var(--color-record);
+  background: #3b0a0a;
+}
+
+.record-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.record-btn--recording {
+  border-color: var(--color-record);
+  background: #3b0a0a;
+  animation: record-pulse 1s ease-in-out infinite;
+}
+
+/* Mic icon using CSS shapes */
+.record-btn__icon--mic {
+  display: block;
+  width: 10px;
+  height: 14px;
+  border-radius: 5px;
+  background: var(--color-text);
+  position: relative;
+}
+
+.record-btn__icon--mic::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 8px;
+  border: 2px solid var(--color-text);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Stop icon */
+.record-btn__icon--stop {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: var(--color-record);
+  border-radius: 2px;
+}
+
+@keyframes record-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(248, 113, 113, 0); }
+}
